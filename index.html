@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You ❤️</title>
+
+  <!-- ✅ Makes it mobile responsive -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      overflow: hidden;
+    }
+
+    /* floating lights */
+    .lights span {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #7fffd4;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #7fffd4;
+      animation: float 10s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-10vh); }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 380px;
+      padding: 30px 20px;
+      border-radius: 20px;
+      text-align: center;
+      color: white;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 0 30px rgba(0, 255, 200, 0.2);
+    }
+
+    .profile-pic {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+      border: 3px solid #7fffd4;
+      box-shadow: 0 0 20px rgba(127, 255, 212, 0.7);
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #7fffd4;
+    }
+
+    .message {
+      font-size: 16px;
+      min-height: 50px;
+      margin-top: 15px;
+      transition: opacity 0.5s ease;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 10px 25px;
+      border-radius: 30px;
+      border: none;
+      background: #7fffd4;
+      color: #0f2027;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #7fffd4;
+    }
+
+    /* Extra small screens */
+    @media (max-width: 400px) {
+      .profile-pic {
+        width: 90px;
+        height: 90px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+
+      .message {
+        font-size: 14px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="lights">
+    <span style="left:10%; animation-delay:0s;"></span>
+    <span style="left:30%; animation-delay:2s;"></span>
+    <span style="left:50%; animation-delay:4s;"></span>
+    <span style="left:70%; animation-delay:1s;"></span>
+    <span style="left:90%; animation-delay:3s;"></span>
+  </div>
+
+  <div class="card">
+    <img src="shreeya.jpg" class="profile-pic">
+    <h1>Hey Chota Don ✨</h1>
+    <div class="message" id="message">
+      I've been wanting to tell you something...
+    </div>
+    <button id="btn" onclick="showMessage()">Click Me 💖</button>
+  </div>
+
+  <audio id="loveSong" src="Aankhon Se Batana – Dikshant ｜ Viral Song ｜ Official Video.mp3"></audio>
+
+  <script>
+  const messageEl = document.getElementById("message");
+  const song = document.getElementById("loveSong");
+  const button = document.getElementById("btn");
+  let clickCount = 0;
+
+  function showMessage() {
+    clickCount++;
+
+    if (clickCount === 1) {
+      messageEl.textContent = "You are the most beautiful person in my eyes 💕";
+      song.play();
+    } 
+    else if (clickCount === 2) {
+      messageEl.textContent = "Your smile and your heart make everything brighter ✨";
+    } 
+    else if (clickCount === 3) {
+      messageEl.textContent = "And I never want to lose you in my entire life ❤️";
+      button.textContent = "Forever ❤️";
+    }
+    else if (clickCount === 4) {
+      alert("If I ever lose everything, I hope I never lose you 💫");
+
+      button.disabled = true;
+      
+    }
+  }
+</script>
+
+</body>
+</html>
